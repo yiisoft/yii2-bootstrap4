@@ -27,5 +27,7 @@ updates:
           - "*"
     versioning-strategy: increase-if-necessary
     ignore:
+      # This extension supports Bootstrap 4 only.
+      - dependency-name: "npm-asset/bootstrap"
       - dependency-name: "phpunit/phpunit"
         versions: [ ">=10.0.0" ]
