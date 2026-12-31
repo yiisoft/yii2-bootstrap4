@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use yii\base\InvalidConfigException;
@@ -56,7 +58,7 @@ use yii\helpers\ArrayHelper;
 class Accordion extends Widget
 {
     /**
-     * @var array list of groups in the collapse widget. Each array element represents a single
+     * @var array<mixed> list of groups in the collapse widget. Each array element represents a single
      * group with the following structure:
      *
      * - label: string, required, the group header label.
@@ -98,7 +100,7 @@ class Accordion extends Widget
      */
     public $autoCloseItems = true;
     /**
-     * @var array the HTML options for the item toggle tag. Key 'tag' might be used here for the tag name specification.
+     * @var array<mixed> the HTML options for the item toggle tag. Key 'tag' might be used here for the tag name specification.
      * For example:
      *
      * ```php
@@ -111,7 +113,7 @@ class Accordion extends Widget
      */
     public $itemToggleOptions = [];
     /**
-     * @var array the HTML options for the header toggle tag. Key 'tag' might be used here for the tag name specification.
+     * @var array<mixed> the HTML options for the header toggle tag. Key 'tag' might be used here for the tag name specification.
      * Merged to:
      *
      * ```php
@@ -177,7 +179,7 @@ class Accordion extends Widget
     /**
      * Renders a single collapsible item group
      * @param string $header a label of the item group [[items]]
-     * @param array $item a single item from [[items]]
+     * @param array<mixed> $item a single item from [[items]]
      * @param int $index the item index as each item group content must have an id
      * @return string the rendering result
      * @throws InvalidConfigException
@@ -236,8 +238,8 @@ class Accordion extends Widget
             $headerToggleTag = ArrayHelper::remove($headerToggleOptions, 'tag', 'h5');
             $header = Html::tag($headerToggleTag, $headerToggle, $headerToggleOptions);
 
-            if (is_string($item['content']) || is_numeric($item['content']) || is_object($item['content'])) {
-                $content = Html::tag('div', $item['content'], ['class' => 'card-body']) . "\n";
+            if (is_string($item['content']) || is_numeric($item['content']) || $item['content'] instanceof \Stringable) {
+                $content = Html::tag('div', (string) $item['content'], ['class' => 'card-body']) . "\n";
             } elseif (is_array($item['content'])) {
                 $content = Html::ul($item['content'], [
                         'class' => 'list-group',

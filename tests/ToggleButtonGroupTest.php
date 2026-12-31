@@ -6,19 +6,22 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Group;
 use yii\base\Model;
+use yii\bootstrap4\Html;
 use yii\bootstrap4\ToggleButtonGroup;
 
-/**
- * @group bootstrap4
- */
+#[Group('bootstrap4')]
 class ToggleButtonGroupTest extends TestCase
 {
     public function testCheckbox(): void
     {
-        \yii\bootstrap4\Html::$counter = 0;
+        Html::$counter = 0;
         $html = ToggleButtonGroup::widget([
             'type' => ToggleButtonGroup::TYPE_CHECKBOX,
             'model' => new ToggleButtonGroupTestModel(),
@@ -36,12 +39,10 @@ HTML;
         $this->assertEqualsWithoutLE($expectedHtml, $html);
     }
 
-    /**
-     * @depends testCheckbox
-     */
+    #[Depends('testCheckbox')]
     public function testCheckboxChecked(): void
     {
-        \yii\bootstrap4\Html::$counter = 0;
+        Html::$counter = 0;
         $html = ToggleButtonGroup::widget([
             'type' => ToggleButtonGroup::TYPE_CHECKBOX,
             'model' => new ToggleButtonGroupTestModel(['value' => '2']),
@@ -57,7 +58,7 @@ HTML;
 
     public function testRadio(): void
     {
-        \yii\bootstrap4\Html::$counter = 0;
+        Html::$counter = 0;
         $html = ToggleButtonGroup::widget([
             'type' => ToggleButtonGroup::TYPE_RADIO,
             'model' => new ToggleButtonGroupTestModel(),
@@ -75,12 +76,10 @@ HTML;
         $this->assertEqualsWithoutLE($expectedHtml, $html);
     }
 
-    /**
-     * @depends testRadio
-     */
+    #[Depends('testRadio')]
     public function testRadioChecked(): void
     {
-        \yii\bootstrap4\Html::$counter = 0;
+        Html::$counter = 0;
         $html = ToggleButtonGroup::widget([
             'type' => ToggleButtonGroup::TYPE_RADIO,
             'model' => new ToggleButtonGroupTestModel(['value' => '2']),
@@ -93,9 +92,18 @@ HTML;
 
         $this->assertStringContainsString('<input type="radio" id="togglebuttongrouptestmodel-value-1" name="ToggleButtonGroupTestModel[value]" value="2" checked autocomplete="off">', $html);
     }
+
+    public function testStandaloneInputs(): void
+    {
+        foreach (['radio' => 'choice', 'checkbox' => 'choice[]'] as $type => $name) {
+            $html = ToggleButtonGroup::widget(['type' => $type, 'name' => 'choice', 'items' => ['One']]);
+            self::assertStringContainsString('type="' . $type . '"', $html);
+            self::assertStringContainsString('name="' . $name . '"', $html);
+        }
+    }
 }
 
 class ToggleButtonGroupTestModel extends Model
 {
-    public $value;
+    public mixed $value = null;
 }

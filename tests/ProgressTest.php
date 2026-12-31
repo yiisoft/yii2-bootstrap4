@@ -6,13 +6,15 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Group;
 use yii\bootstrap4\Progress;
 
-/**
- * @group bootstrap4
- */
+#[Group('bootstrap4')]
 class ProgressTest extends TestCase
 {
     public function testSimpleRender(): void
@@ -51,9 +53,7 @@ HTML;
         $this->assertEqualsWithoutLE($expected, $out);
     }
 
-    /**
-     * @depends testRender
-     */
+    #[Depends('testRender')]
     public function testMultiple(): void
     {
         Progress::$counter = 0;

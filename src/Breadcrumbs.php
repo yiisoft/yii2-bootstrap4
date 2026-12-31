@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use Yii;
@@ -39,14 +41,14 @@ class Breadcrumbs extends Widget
      */
     public $encodeLabels = true;
     /**
-     * @var array the first hyperlink in the breadcrumbs (called home link).
+     * @var array<mixed> the first hyperlink in the breadcrumbs (called home link).
      * Please refer to [[links]] on the format of the link.
      * If this property is not set, it will default to a link pointing to [[\yii\web\Application::homeUrl]]
      * with the label 'Home'. If this property is false, the home link will not be rendered.
      */
     public $homeLink;
     /**
-     * @var array list of links to appear in the breadcrumbs. If this property is empty,
+     * @var array<mixed> list of links to appear in the breadcrumbs. If this property is empty,
      * the widget will not render anything. Each array element represents a single link in the breadcrumbs
      * with the following structure:
      *
@@ -72,7 +74,7 @@ class Breadcrumbs extends Widget
      */
     public $activeItemTemplate = "<li class=\"breadcrumb-item active\" aria-current=\"page\">{link}</li>\n";
     /**
-     * @var array the HTML attributes for the widgets nav container tag.
+     * @var array<string, mixed> the HTML attributes for the widgets nav container tag.
      * @see \yii\helpers\Html::renderTagAttributes() for details on how attributes are being rendered.
      */
     public $navOptions = ['aria-label' => 'breadcrumb'];
@@ -81,6 +83,7 @@ class Breadcrumbs extends Widget
     /**
      * Initializes the widget.
      * If you override this method, make sure you call the parent implementation first.
+     * @return void
      */
     public function init()
     {
@@ -102,6 +105,7 @@ class Breadcrumbs extends Widget
         }
         $links = [];
         if ($this->homeLink === null) {
+            assert(Yii::$app instanceof \yii\web\Application);
             $links[] = $this->renderItem([
                 'label' => Yii::t('yii', 'Home'),
                 'url' => Yii::$app->homeUrl,
@@ -120,7 +124,7 @@ class Breadcrumbs extends Widget
 
     /**
      * Renders a single breadcrumb item.
-     * @param array $link the link to be rendered. It must contain the "label" element. The "url" element is optional.
+     * @param array<mixed> $link the link to be rendered. It must contain the "label" element. The "url" element is optional.
      * @param string $template the template to be used to rendered the link. The token "{link}" will be replaced by the link.
      * @return string the rendering result
      * @throws InvalidConfigException if `$link` does not have "label" element.

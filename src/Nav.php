@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use yii\base\InvalidConfigException;
@@ -54,7 +56,7 @@ use Yii;
 class Nav extends Widget
 {
     /**
-     * @var array list of items in the nav widget. Each array element represents a single
+     * @var array<mixed> list of items in the nav widget. Each array element represents a single
      * menu item which can be either a string or an array with the following structure:
      *
      * - label: string, required, the nav item label.
@@ -94,7 +96,7 @@ class Nav extends Widget
      */
     public $route;
     /**
-     * @var array the parameters used to determine if a menu item is active or not.
+     * @var array<mixed> the parameters used to determine if a menu item is active or not.
      * If not set, it will use `$_GET`.
      * @see route
      * @see isItemActive
@@ -108,10 +110,12 @@ class Nav extends Widget
 
     /**
      * Initializes the widget.
+     * @return void
      */
     public function init()
     {
         parent::init();
+        assert(Yii::$app instanceof \yii\web\Application);
         if ($this->route === null && Yii::$app->controller !== null) {
             $this->route = Yii::$app->controller->getRoute();
         }
@@ -134,6 +138,7 @@ class Nav extends Widget
     /**
      * Renders widget items.
      * @throws InvalidConfigException
+     * @return string
      */
     public function renderItems()
     {
@@ -150,7 +155,7 @@ class Nav extends Widget
 
     /**
      * Renders a widget's item.
-     * @param string|array $item the item to render.
+     * @param string|array<mixed> $item the item to render.
      * @return string the rendering result.
      * @throws InvalidConfigException
      * @throws \Exception
@@ -200,8 +205,8 @@ class Nav extends Widget
     /**
      * Renders the given items as a dropdown.
      * This method is called to create sub-menus.
-     * @param array $items the given items. Please refer to [[Dropdown::items]] for the array structure.
-     * @param array $parentItem the parent item information. Please refer to [[items]] for the structure of this array.
+     * @param array<mixed> $items the given items. Please refer to [[Dropdown::items]] for the array structure.
+     * @param array<mixed> $parentItem the parent item information. Please refer to [[items]] for the structure of this array.
      * @return string the rendering result.
      * @throws \Exception
      */
@@ -220,9 +225,9 @@ class Nav extends Widget
 
     /**
      * Check to see if a child item is active optionally activating the parent.
-     * @param array $items @see items
+     * @param array<mixed> $items @see items
      * @param bool $active should the parent be active too
-     * @return array @see items
+     * @return array<mixed> @see items
      */
     protected function isChildActive($items, &$active)
     {
@@ -256,7 +261,7 @@ class Nav extends Widget
      * as the route for the item and the rest of the elements are the associated parameters.
      * Only when its route and parameters match [[route]] and [[params]], respectively, will a menu item
      * be considered active.
-     * @param array $item the menu item to be checked
+     * @param array<mixed> $item the menu item to be checked
      * @return bool whether the menu item is active
      */
     protected function isItemActive($item)
@@ -269,6 +274,7 @@ class Nav extends Widget
         }
         if (isset($item['url']) && is_array($item['url']) && isset($item['url'][0])) {
             $route = $item['url'][0];
+            assert(Yii::$app instanceof \yii\web\Application);
             if ($route[0] !== '/' && Yii::$app->controller) {
                 $route = Yii::$app->controller->module->getUniqueId() . '/' . $route;
             }

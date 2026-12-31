@@ -17,7 +17,7 @@ on:
       - '.gitignore'
       - '.gitattributes'
       - '.editorconfig'
-      - 'docker-compose.yml'
+      - 'compose.yml'
       - 'Makefile'
 
   push: *ignore-paths

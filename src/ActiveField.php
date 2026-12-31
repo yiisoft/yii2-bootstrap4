@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use yii\helpers\ArrayHelper;
@@ -101,19 +103,21 @@ class ActiveField extends \yii\widgets\ActiveField
      */
     public $inputTemplate;
     /**
-     * @var array options for the wrapper tag, used in the `{beginWrapper}` placeholder
+     * @var array<mixed> options for the wrapper tag, used in the `{beginWrapper}` placeholder
      */
     public $wrapperOptions = [];
     /**
      * {@inheritdoc}
+     * @var array<string, mixed>
      */
     public $options = ['class' => ['widget' => 'form-group']];
     /**
      * {@inheritdoc}
+     * @var array<string, mixed>
      */
     public $inputOptions = ['class' => ['widget' => 'form-control']];
     /**
-     * @var array the default options for the input checkboxes. The parameter passed to individual
+     * @var array<mixed> the default options for the input checkboxes. The parameter passed to individual
      * input methods (e.g. [[checkbox()]]) will be merged with this property when rendering the input tag.
      *
      * If you set a custom `id` for the input element, you may need to adjust the [[$selectors]] accordingly.
@@ -128,7 +132,7 @@ class ActiveField extends \yii\widgets\ActiveField
         ]
     ];
     /**
-     * @var array the default options for the input radios. The parameter passed to individual
+     * @var array<mixed> the default options for the input radios. The parameter passed to individual
      * input methods (e.g. [[radio()]]) will be merged with this property when rendering the input tag.
      *
      * If you set a custom `id` for the input element, you may need to adjust the [[$selectors]] accordingly.
@@ -144,18 +148,21 @@ class ActiveField extends \yii\widgets\ActiveField
     ];
     /**
      * {@inheritdoc}
+     * @var array<string, mixed>
      */
     public $errorOptions = ['class' => 'invalid-feedback'];
     /**
      * {@inheritdoc}
+     * @var array<string, mixed>
      */
     public $labelOptions = [];
     /**
      * {@inheritdoc}
+     * @var array<string, mixed>
      */
     public $hintOptions = ['class' => ['widget' => 'form-text', 'text-muted'], 'tag' => 'small'];
     /**
-     * @var null|array CSS grid classes for horizontal layout. This must be an array with these keys:
+     * @var null|array<mixed> CSS grid classes for horizontal layout. This must be an array with these keys:
      *  - 'offset' the offset grid class to append to the wrapper if no label is rendered
      *  - 'label' the label grid class
      *  - 'wrapper' the wrapper grid class
@@ -247,6 +254,7 @@ class ActiveField extends \yii\widgets\ActiveField
 
     /**
      * {@inheritdoc}
+     * @param array<string, mixed> $options
      */
     public function checkbox($options = [], $enclosedByLabel = false)
     {
@@ -263,14 +271,14 @@ class ActiveField extends \yii\widgets\ActiveField
         } else {
             $this->template = $options['template'];
         }
-        if ($this->form->layout === ActiveForm::LAYOUT_HORIZONTAL) {
+        if (($this->form->layout ?? null) === ActiveForm::LAYOUT_HORIZONTAL) {
             if (!isset($options['template'])) {
                 $this->template = $this->checkHorizontalTemplate;
             }
-            Html::removeCssClass($this->labelOptions, $this->horizontalCssClasses['label']);
-            Html::addCssClass($this->wrapperOptions, $this->horizontalCssClasses['offset']);
+            Html::removeCssClass($this->labelOptions, $this->horizontalCssClasses['label'] ?? '');
+            Html::addCssClass($this->wrapperOptions, $this->horizontalCssClasses['offset'] ?? '');
         }
-        if ($this->form->layout === ActiveForm::LAYOUT_INLINE) {
+        if (($this->form->layout ?? null) === ActiveForm::LAYOUT_INLINE) {
             Html::removeCssClass($this->labelOptions, 'sr-only');
         }
         unset($options['template']);
@@ -287,6 +295,7 @@ class ActiveField extends \yii\widgets\ActiveField
 
     /**
      * {@inheritdoc}
+     * @param array<string, mixed> $options
      */
     public function radio($options = [], $enclosedByLabel = false)
     {
@@ -303,12 +312,12 @@ class ActiveField extends \yii\widgets\ActiveField
         } else {
             $this->template = $options['template'];
         }
-        if ($this->form->layout === ActiveForm::LAYOUT_HORIZONTAL) {
+        if (($this->form->layout ?? null) === ActiveForm::LAYOUT_HORIZONTAL) {
             if (!isset($options['template'])) {
                 $this->template = $this->radioHorizontalTemplate;
             }
-            Html::removeCssClass($this->labelOptions, $this->horizontalCssClasses['label']);
-            Html::addCssClass($this->wrapperOptions, $this->horizontalCssClasses['offset']);
+            Html::removeCssClass($this->labelOptions, $this->horizontalCssClasses['label'] ?? '');
+            Html::addCssClass($this->wrapperOptions, $this->horizontalCssClasses['offset'] ?? '');
         }
         unset($options['template']);
 
@@ -322,6 +331,8 @@ class ActiveField extends \yii\widgets\ActiveField
 
     /**
      * {@inheritdoc}
+     * @param array<mixed> $items
+     * @param array<string, mixed> $options
      */
     public function checkboxList($items, $options = [])
     {
@@ -359,6 +370,8 @@ class ActiveField extends \yii\widgets\ActiveField
 
     /**
      * {@inheritdoc}
+     * @param array<mixed> $items
+     * @param array<string, mixed> $options
      */
     public function radioList($items, $options = [])
     {
@@ -396,10 +409,12 @@ class ActiveField extends \yii\widgets\ActiveField
 
     /**
      * {@inheritdoc}
+     * @param array<mixed> $items
+     * @param array<string, mixed> $options
      */
     public function listBox($items, $options = [])
     {
-        if ($this->form->layout === ActiveForm::LAYOUT_INLINE) {
+        if (($this->form->layout ?? null) === ActiveForm::LAYOUT_INLINE) {
             Html::removeCssClass($this->labelOptions, 'sr-only');
         }
 
@@ -408,10 +423,12 @@ class ActiveField extends \yii\widgets\ActiveField
 
     /**
      * {@inheritdoc}
+     * @param array<mixed> $items
+     * @param array<string, mixed> $options
      */
     public function dropDownList($items, $options = [])
     {
-        if ($this->form->layout === ActiveForm::LAYOUT_INLINE) {
+        if (($this->form->layout ?? null) === ActiveForm::LAYOUT_INLINE) {
             Html::removeCssClass($this->labelOptions, 'sr-only');
         }
 
@@ -420,7 +437,7 @@ class ActiveField extends \yii\widgets\ActiveField
 
     /**
      * Renders Bootstrap static form control.
-     * @param array $options the tag options in terms of name-value pairs. These will be rendered as
+     * @param array<string, mixed> $options the tag options in terms of name-value pairs. These will be rendered as
      * the attributes of the resulting tag. There are also a special options:
      *
      * - encode: bool, whether value should be HTML-encoded or not.
@@ -437,17 +454,19 @@ class ActiveField extends \yii\widgets\ActiveField
 
     /**
      * {@inheritdoc}
+     * @param string|bool|null $label
+     * @param array<string, mixed>|null $options
      */
     public function label($label = null, $options = [])
     {
         if (is_bool($label)) {
             $this->enableLabel = $label;
-            if ($label === false && $this->form->layout === ActiveForm::LAYOUT_HORIZONTAL) {
-                Html::addCssClass($this->wrapperOptions, $this->horizontalCssClasses['offset']);
+            if ($label === false && ($this->form->layout ?? null) === ActiveForm::LAYOUT_HORIZONTAL) {
+                Html::addCssClass($this->wrapperOptions, $this->horizontalCssClasses['offset'] ?? '');
             }
         } else {
             $this->enableLabel = true;
-            $this->renderLabelParts($label, $options);
+            $this->renderLabelParts($label, $options ?? []);
             parent::label($label, $options);
         }
         return $this;
@@ -465,8 +484,8 @@ class ActiveField extends \yii\widgets\ActiveField
     }
 
     /**
-     * @param array $instanceConfig the configuration passed to this instance's constructor
-     * @return array the layout specific default configuration for this instance
+     * @param array<mixed> $instanceConfig the configuration passed to this instance's constructor
+     * @return array<mixed> the layout specific default configuration for this instance
      */
     protected function createLayoutConfig($instanceConfig)
     {
@@ -524,6 +543,7 @@ class ActiveField extends \yii\widgets\ActiveField
 
     /**
      * {@inheritdoc}
+     * @param array<string, mixed> $options
      */
     public function fileInput($options = [])
     {
@@ -533,7 +553,8 @@ class ActiveField extends \yii\widgets\ActiveField
 
     /**
      * @param string|null $label the label or null to use model label
-     * @param array $options the tag options
+     * @param array<string, mixed> $options the tag options
+     * @return void
      */
     protected function renderLabelParts($label = null, $options = [])
     {

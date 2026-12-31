@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use yii\base\InvalidConfigException;
@@ -47,12 +49,12 @@ class ToggleButtonGroup extends InputWidget
      */
     public $type;
     /**
-     * @var array the data item used to generate the checkboxes.
+     * @var array<mixed> the data item used to generate the checkboxes.
      * The array values are the labels, while the array keys are the corresponding checkbox or radio values.
      */
     public $items = [];
     /**
-     * @var array, the HTML attributes for the label (button) tag.
+     * @var array<string, mixed> the HTML attributes for the label (button) tag.
      * @see Html::checkbox()
      * @see Html::radio()
      */
@@ -67,6 +69,7 @@ class ToggleButtonGroup extends InputWidget
 
     /**
      * {@inheritdoc}
+     * @return void
      */
     public function init()
     {
@@ -88,16 +91,18 @@ class ToggleButtonGroup extends InputWidget
         switch ($this->type) {
             case 'checkbox':
                 if ($this->hasModel()) {
+                    assert($this->model !== null && $this->attribute !== null);
                     return Html::activeCheckboxList($this->model, $this->attribute, $this->items, $this->options);
                 } else {
-                    return Html::checkboxList($this->name, $this->value, $this->items, $this->options);
+                    return Html::checkboxList((string) $this->name, $this->value, $this->items, $this->options);
                 }
                 // no break
             case 'radio':
                 if ($this->hasModel()) {
+                    assert($this->model !== null && $this->attribute !== null);
                     return Html::activeRadioList($this->model, $this->attribute, $this->items, $this->options);
                 } else {
-                    return Html::radioList($this->name, $this->value, $this->items, $this->options);
+                    return Html::radioList((string) $this->name, $this->value, $this->items, $this->options);
                 }
                 // no break
             default:

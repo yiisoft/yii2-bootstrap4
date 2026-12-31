@@ -6,13 +6,15 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Group;
 use yii\bootstrap4\Toast;
 
-/**
- * @group bootstrap4
- */
+#[Group('bootstrap4')]
 class ToastTest extends TestCase
 {
     public function testBodyOptions(): void
@@ -40,9 +42,7 @@ HTML;
         $this->assertEqualsWithoutLE($expected, $out);
     }
 
-    /**
-     * @depends testBodyOptions
-     */
+    #[Depends('testBodyOptions')]
     public function testContainerOptions(): void
     {
         Toast::$counter = 0;
@@ -55,6 +55,7 @@ HTML;
         echo 'Woohoo, you\'re reading this text in a toast!';
         Toast::end();
         $out = ob_get_clean();
+        self::assertIsString($out);
 
         $expected = <<<HTML
 <div id="w0" class="toast" role="alert" aria-live="assertive" aria-atomic="true">

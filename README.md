@@ -12,8 +12,6 @@ This is the Twitter Bootstrap extension for [Yii framework 2.0](https://www.yiif
 and plugins in terms of Yii widgets, and thus makes using Bootstrap components/plugins
 in Yii applications extremely easy.
 
-Documentation is at [docs/guide/README.md](docs/guide/README.md).
-
 [![Latest Stable Version](https://img.shields.io/packagist/v/yiisoft/yii2-bootstrap4.svg?style=for-the-badge&label=Stable&logo=packagist)](https://packagist.org/packages/yiisoft/yii2-bootstrap4)
 [![Total Downloads](https://img.shields.io/packagist/dt/yiisoft/yii2-bootstrap4.svg?style=for-the-badge&label=Downloads)](https://packagist.org/packages/yiisoft/yii2-bootstrap4)
 [![build](https://img.shields.io/github/actions/workflow/status/yiisoft/yii2-bootstrap4/build.yml?style=for-the-badge&logo=github&label=Build)](https://github.com/yiisoft/yii2-bootstrap4/actions?query=workflow%3Abuild)
@@ -25,8 +23,7 @@ Installation
 ------------
 
 > [!IMPORTANT]
-> - The minimum required [PHP](https://www.php.net/) version is PHP `7.4`.
-> - It works best with PHP `8`.
+> - The minimum required [PHP](https://www.php.net/) version is PHP `8.3`.
 
 The preferred way to install this extension is through [composer](https://getcomposer.org/download/).
 
@@ -53,6 +50,10 @@ single line of code in a view file would render a Bootstrap Progress plugin:
 ```php
 <?= yii\bootstrap4\Progress::widget(['percent' => 60, 'label' => 'test']) ?>
 ```
+
+## Documentation
+
+- [the guide](docs/guide/README.md)
 
 ## Security
 

@@ -8,12 +8,11 @@
 
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\Group;
 use yii\bootstrap4\ButtonGroup;
 use yii\bootstrap4\ButtonToolbar;
 
-/**
- * @group bootstrap4
- */
+#[Group('bootstrap4')]
 class ButtonToolbarTest extends TestCase
 {
     public function testContainerOptions(): void
@@ -108,5 +107,12 @@ HTML;
 HTML;
 
         $this->assertEqualsWithoutLE($expected, $out);
+    }
+
+    public function testSkipsGroupsWithoutButtons(): void
+    {
+        $html = ButtonToolbar::widget(['buttonGroups' => [['id' => 'unused'], '<button>Save</button>']]);
+        self::assertStringNotContainsString('unused', $html);
+        self::assertStringContainsString('<button>Save</button>', $html);
     }
 }

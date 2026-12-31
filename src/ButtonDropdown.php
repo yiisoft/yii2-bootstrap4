@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use yii\helpers\ArrayHelper;
@@ -56,7 +58,7 @@ class ButtonDropdown extends Widget
      */
     public $label = 'Button';
     /**
-     * @var array the HTML attributes for the container tag. The following special options are recognized:
+     * @var array<string, mixed> the HTML attributes for the container tag. The following special options are recognized:
      *
      * - tag: string, defaults to "div", the name of the container tag.
      *
@@ -64,12 +66,12 @@ class ButtonDropdown extends Widget
      */
     public $options = [];
     /**
-     * @var array the HTML attributes of the button.
+     * @var array<string, mixed> the HTML attributes of the button.
      * @see \yii\helpers\Html::renderTagAttributes() for details on how attributes are being rendered.
      */
     public $buttonOptions = [];
     /**
-     * @var array the configuration array for [[Dropdown]].
+     * @var array<mixed> the configuration array for [[Dropdown]].
      */
     public $dropdown = [];
     /**
@@ -103,6 +105,7 @@ class ButtonDropdown extends Widget
 
     /**
      * {@inheritdoc}
+     * @return void
      */
     public function init()
     {

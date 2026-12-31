@@ -8,13 +8,14 @@
 
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\Group;
 use yii\bootstrap4\Dropdown;
 
 /**
  * Tests for Dropdown widget
  *
- * @group bootstrap4
  */
+#[Group('bootstrap4')]
 class DropdownTest extends TestCase
 {
     public function testIds(): void

@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use yii\base\InvalidConfigException;
@@ -41,7 +43,7 @@ use yii\helpers\ArrayHelper;
 class Carousel extends Widget
 {
     /**
-     * @var array|false the labels for the previous and the next control buttons.
+     * @var array<mixed>|false the labels for the previous and the next control buttons.
      * If false, it means the previous and the next control buttons should not be displayed.
      */
     public $controls = [
@@ -53,7 +55,7 @@ class Carousel extends Widget
      */
     public $showIndicators = true;
     /**
-     * @var array list of slides in the carousel. Each array element represents a single
+     * @var array<mixed> list of slides in the carousel. Each array element represents a single
      * slide with the following structure:
      *
      * ```php
@@ -80,6 +82,7 @@ class Carousel extends Widget
 
     /**
      * Initializes the widget.
+     * @return void
      */
     public function init()
     {
@@ -144,7 +147,7 @@ class Carousel extends Widget
 
     /**
      * Renders a single carousel item
-     * @param string|array $item a single item from [[items]]
+     * @param string|array<mixed> $item a single item from [[items]]
      * @param int $index the item index as the first item should be set to `active`
      * @return string the rendering result
      * @throws InvalidConfigException if the item is invalid
@@ -180,6 +183,7 @@ class Carousel extends Widget
     /**
      * Renders previous and next control buttons.
      * @throws InvalidConfigException if [[controls]] is invalid.
+     * @return string
      */
     public function renderControls()
     {

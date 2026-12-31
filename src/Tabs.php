@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use yii\base\InvalidConfigException;
@@ -63,7 +65,7 @@ use yii\helpers\ArrayHelper;
 class Tabs extends Widget
 {
     /**
-     * @var array list of tabs in the tabs widget. Each array element represents a single
+     * @var array<mixed> list of tabs in the tabs widget. Each array element represents a single
      * tab with the following structure:
      *
      * - label: string, required, the tab header label.
@@ -87,7 +89,7 @@ class Tabs extends Widget
      */
     public $items = [];
     /**
-     * @var array list of HTML attributes for the item container tags. This will be overwritten
+     * @var array<mixed> list of HTML attributes for the item container tags. This will be overwritten
      * by the "options" set in individual [[items]]. The following special options are recognized:
      *
      * - tag: string, defaults to "div", the tag name of the item container tags.
@@ -96,13 +98,13 @@ class Tabs extends Widget
      */
     public $itemOptions = [];
     /**
-     * @var array list of HTML attributes for the header container tags. This will be overwritten
+     * @var array<mixed> list of HTML attributes for the header container tags. This will be overwritten
      * by the "headerOptions" set in individual [[items]].
      * @see \yii\helpers\Html::renderTagAttributes() for details on how attributes are being rendered.
      */
     public $headerOptions = [];
     /**
-     * @var array list of HTML attributes for the tab header link tags. This will be overwritten
+     * @var array<mixed> list of HTML attributes for the tab header link tags. This will be overwritten
      * by the "linkOptions" set in individual [[items]].
      * @see \yii\helpers\Html::renderTagAttributes() for details on how attributes are being rendered.
      */
@@ -121,7 +123,7 @@ class Tabs extends Widget
      */
     public $renderTabContent = true;
     /**
-     * @var array list of HTML attributes for the `tab-content` container. This will always contain the CSS class `tab-content`.
+     * @var array<mixed> list of HTML attributes for the `tab-content` container. This will always contain the CSS class `tab-content`.
      * @see \yii\helpers\Html::renderTagAttributes() for details on how attributes are being rendered.
      */
     public $tabContentOptions = [];
@@ -131,13 +133,14 @@ class Tabs extends Widget
     public $dropdownClass = 'yii\bootstrap4\Dropdown';
 
     /**
-     * @var array Tab panes (contents)
+     * @var array<mixed> Tab panes (contents)
      */
     protected $panes = [];
 
 
     /**
      * {@inheritdoc}
+     * @return void
      */
     public function init()
     {
@@ -166,9 +169,10 @@ class Tabs extends Widget
     /**
      * Renders tab items as specified on [[items]].
      *
-     * @param array $items
+     * @param array<mixed> $items
      * @param string $prefix
      * @throws InvalidConfigException
+     * @return void
      */
     protected function prepareItems(&$items, $prefix = '')
     {
@@ -240,6 +244,7 @@ class Tabs extends Widget
      *
      * This method activates the first tab that is visible and
      * not explicitly set to inactive (`'active' => false`).
+     * @return void
      */
     protected function activateFirstVisibleTab()
     {
@@ -257,7 +262,7 @@ class Tabs extends Widget
     /**
      * Renders tab panes.
      *
-     * @param array $panes
+     * @param array<mixed> $panes
      * @return string the rendering result.
      */
     public function renderPanes($panes)

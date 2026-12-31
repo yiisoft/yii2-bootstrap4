@@ -8,12 +8,11 @@
 
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\Group;
 use yii\bootstrap4\Button;
 use yii\bootstrap4\ButtonGroup;
 
-/**
- * @group bootstrap4
- */
+#[Group('bootstrap4')]
 class ButtonGroupTest extends TestCase
 {
     public function testContainerOptions(): void

@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use Yii;
@@ -60,7 +62,7 @@ class Toast extends Widget
      */
     public $dateTime = false;
     /**
-     * @var array the options for rendering the close button tag.
+     * @var array<mixed> the options for rendering the close button tag.
      * The close button is displayed in the header of the toast. Clicking on the button will hide the toast.
      *
      * The following special options are supported:
@@ -74,7 +76,7 @@ class Toast extends Widget
      */
     public $closeButton = [];
     /**
-     * @var array additional title options
+     * @var array<mixed> additional title options
      *
      * The following special options are supported:
      *
@@ -84,7 +86,7 @@ class Toast extends Widget
      */
     public $titleOptions = [];
     /**
-     * @var array additional date time part options
+     * @var array<mixed> additional date time part options
      *
      * The following special options are supported:
      *
@@ -94,12 +96,12 @@ class Toast extends Widget
      */
     public $dateTimeOptions = [];
     /**
-     * @var array additional header options
+     * @var array<mixed> additional header options
      * @see \yii\helpers\Html::renderTagAttributes() for details on how attributes are being rendered.
      */
     public $headerOptions = [];
     /**
-     * @var array body options
+     * @var array<mixed> body options
      * @see \yii\helpers\Html::renderTagAttributes() for details on how attributes are being rendered.
      */
     public $bodyOptions = [];
@@ -107,6 +109,7 @@ class Toast extends Widget
 
     /**
      * {@inheritdoc}
+     * @return void
      */
     public function init()
     {
@@ -144,6 +147,7 @@ class Toast extends Widget
         if ($this->dateTime !== false) {
             $tag = ArrayHelper::remove($this->dateTimeOptions, 'tag', 'small');
             Html::addCssClass($this->dateTimeOptions, ['widget' => 'text-muted']);
+            assert(Yii::$app instanceof \yii\web\Application);
             $title .= "\n" . Html::tag($tag, Yii::$app->formatter->asRelativeTime($this->dateTime), $this->dateTimeOptions);
         }
 
@@ -189,6 +193,7 @@ class Toast extends Widget
     /**
      * Initializes the widget options.
      * This method sets the default values for various options.
+     * @return void
      */
     protected function initOptions()
     {

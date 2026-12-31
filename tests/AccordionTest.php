@@ -8,14 +8,15 @@
 
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Group;
 use yii\base\DynamicModel;
 use yii\base\InvalidConfigException;
 use yii\bootstrap4\Accordion;
 use yii\widgets\ActiveForm;
 
-/**
- * @group bootstrap4
- */
+#[Group('bootstrap4')]
 class AccordionTest extends TestCase
 {
     public function testRender(): void
@@ -210,7 +211,8 @@ HTML
             , $output);
     }
 
-    public function invalidItemsProvider(): array
+    /** @return list<array{list<string|array<string, string>>}> */
+    public static function invalidItemsProvider(): array
     {
         return [
             [ ['content'] ], // only content without label key
@@ -219,10 +221,9 @@ HTML
         ];
     }
 
-    /**
-     * @dataProvider invalidItemsProvider
-     */
-    public function testMissingLabel($items): void
+    /** @param list<string|array<string, string>> $items */
+    #[DataProvider('invalidItemsProvider')]
+    public function testMissingLabel(array $items): void
     {
         $this->expectException(InvalidConfigException::class);
         $this->expectExceptionMessage("The 'label' option is required.");
@@ -293,9 +294,7 @@ HTML
         $this->assertStringNotContainsString('data-parent="', $output);
     }
 
-    /**
-     * @depends testRender
-     */
+    #[Depends('testRender')]
     public function testItemToggleTag(): void
     {
         $items = [
@@ -332,9 +331,7 @@ HTML
         $this->assertStringNotContainsString('collapse-toggle', $output);
     }
 
-    /**
-     * @depends testRender
-     */
+    #[Depends('testRender')]
     public function testHeaderToggleTag(): void
     {
         $items = [

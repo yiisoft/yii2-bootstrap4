@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use yii\helpers\ArrayHelper;
@@ -45,7 +47,7 @@ use yii\helpers\ArrayHelper;
 class ButtonGroup extends Widget
 {
     /**
-     * @var array list of buttons. Each array element represents a single button
+     * @var array<mixed> list of buttons. Each array element represents a single button
      * which can be specified as a string or an array of the following structure:
      *
      * - label: string, required, the button label.
@@ -61,6 +63,7 @@ class ButtonGroup extends Widget
 
     /**
      * {@inheritdoc}
+     * @return void
      */
     public function init()
     {

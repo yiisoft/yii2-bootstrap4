@@ -8,6 +8,8 @@
 
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Group;
 use yii\base\DynamicModel;
 use yii\bootstrap4\ActiveForm;
 use yii\bootstrap4\Html;
@@ -16,10 +18,11 @@ use yiiunit\extensions\bootstrap4\data\User;
 /**
  * Tests for ActiveForm widget
  *
- * @group bootstrap4
  */
+#[Group('bootstrap4')]
 class ActiveFormTest extends TestCase
 {
+    #[\Override]
     protected function setUp(): void
     {
         // dirty way to have Request object not throwing exception when running testFormNoRoleAttribute()
@@ -40,6 +43,7 @@ class ActiveFormTest extends TestCase
         echo $form->field($model, 'attributeName');
         ActiveForm::end();
         $out = ob_get_clean();
+        self::assertIsString($out);
 
         $expected = <<<HTML
 <div class="form-group field-dynamicmodel-attributename">
@@ -72,6 +76,7 @@ HTML;
         ]);
         ActiveForm::end();
         $out = ob_get_clean();
+        self::assertIsString($out);
 
         $expected = <<<HTML
 <div class="form-group row field-dynamicmodel-attributename">
@@ -126,9 +131,7 @@ HTML;
         $this->assertContainsWithoutLE($expected3, $out);
     }
 
-    /**
-     * @depends testHorizontalLayout
-     */
+    #[Depends('testHorizontalLayout')]
     public function testHorizontalLayoutTemplateOverride(): void
     {
         ActiveForm::$counter = 0;
@@ -141,6 +144,7 @@ HTML;
         echo $form->field($model, 'checkboxName')->checkbox(['template' => "<div class=\"offset-lg-1 col-lg-3\">\n{input}\n{label}\n</div>\n<div class=\"col-lg-8\">{error}</div>"]);
         ActiveForm::end();
         $out = ob_get_clean();
+        self::assertIsString($out);
 
         $expected = <<<HTML
 <div class="offset-lg-1 col-lg-3">
@@ -172,6 +176,7 @@ HTML;
         echo $form->field($model, 'checkboxName')->checkbox();
         ActiveForm::end();
         $out = ob_get_clean();
+        self::assertIsString($out);
 
         $expected = <<<HTML
 <div class="form-group field-dynamicmodel-attributename">
@@ -226,6 +231,7 @@ HTML;
         echo $form->field($model, 'password')->passwordInput();
         ActiveForm::end();
         $out = ob_get_clean();
+        self::assertIsString($out);
 
         $expected = <<<HTML
 <div class="form-group field-user-firstname">
@@ -281,6 +287,7 @@ HTML;
         echo $form->field($model, 'username', ['inputTemplate' => '{input}']);
         ActiveForm::end();
         $out = ob_get_clean();
+        self::assertIsString($out);
 
         $expected = <<<HTML
 <div class="form-group field-user-username required">
@@ -317,6 +324,7 @@ HTML;
         echo $form->errorSummary($model);
         ActiveForm::end();
         $out = ob_get_clean();
+        self::assertIsString($out);
 
 
         $this->assertContainsWithoutLE('<div class="alert alert-danger"', $out);

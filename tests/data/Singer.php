@@ -11,11 +11,12 @@ use yii\base\Model;
  */
 class Singer extends Model
 {
-    public $firstName;
-    public $lastName;
-    public $test;
+    public ?string $firstName = null;
+    public ?string $lastName = null;
+    public ?string $test = null;
 
-    public function rules()
+    #[\Override]
+    public function rules(): array
     {
         return [
             [['lastName'], 'default', 'value' => 'Lennon'],

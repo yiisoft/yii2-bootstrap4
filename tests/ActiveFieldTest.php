@@ -8,6 +8,7 @@
 
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\Depends;
 use yii\base\DynamicModel;
 use yii\bootstrap4\ActiveField;
 use yii\bootstrap4\ActiveForm;
@@ -15,23 +16,12 @@ use yii\bootstrap4\Html;
 
 class ActiveFieldTest extends TestCase
 {
-    /**
-     * @var ActiveField
-     */
-    private $activeField;
-    /**
-     * @var DynamicModel
-     */
-    private $helperModel;
-    /**
-     * @var ActiveForm
-     */
-    private $helperForm;
-    /**
-     * @var string
-     */
-    private $attributeName = 'attributeName';
+    private ActiveField $activeField;
+    private DynamicModel $helperModel;
+    private ActiveForm $helperForm;
+    private string $attributeName = 'attributeName';
 
+    #[\Override]
     protected function setUp(): void
     {
         // dirty way to have Request object not throwing exception when running testHomeLinkNull()
@@ -262,11 +252,8 @@ HTML;
         $this->assertEqualsWithoutLE($expectedHtml, $html);
     }
 
-    /**
-     * @depends testRadioList
-     *
-     * @see https://github.com/yiisoft/yii2-bootstrap/issues/81
-     */
+    /** @see https://github.com/yiisoft/yii2-bootstrap/issues/81 */
+    #[Depends('testRadioList')]
     public function testRadioListItemOptions(): void
     {
         Html::$counter = 0;
@@ -279,11 +266,8 @@ HTML;
         $this->assertStringContainsString('data-attribute="test"', $content);
     }
 
-    /**
-     * @depends testCheckboxList
-     *
-     * @see https://github.com/yiisoft/yii2-bootstrap/issues/81
-     */
+    /** @see https://github.com/yiisoft/yii2-bootstrap/issues/81 */
+    #[Depends('testCheckboxList')]
     public function testCheckboxListItemOptions(): void
     {
         Html::$counter = 0;
@@ -332,5 +316,56 @@ HTML;
 </div>
 HTML;
         $this->assertEqualsWithoutLE($expectedHtml, $html);
+    }
+
+    public function testHorizontalRadioAndHiddenLabel(): void
+    {
+        $this->helperForm->layout = ActiveForm::LAYOUT_HORIZONTAL;
+        $field = $this->helperForm->field($this->helperModel, $this->attributeName, [
+            'horizontalCssClasses' => ['offset' => 'offset-sm-4'],
+        ]);
+        $field->radio();
+        self::assertSame($field->radioHorizontalTemplate, $field->template);
+        self::assertStringContainsString('offset-sm-4', $field->render());
+
+        $html = $field->label(false)->render();
+        self::assertStringNotContainsString('<label', $html);
+        self::assertStringContainsString('offset-sm-4', $html);
+    }
+
+    public function testEnclosedLabelsAndCustomRadioTemplate(): void
+    {
+        $field = $this->activeField->checkbox(['label' => 'Subscribe'], true);
+        self::assertSame('Subscribe', $field->parts['{labelTitle}']);
+
+        $field->radio(['template' => '<b>{labelTitle}</b>{input}', 'label' => 'Choose'], true);
+        self::assertStringContainsString('<b>Choose</b>', $field->render());
+    }
+
+    public function testInlineDropDownShowsLabel(): void
+    {
+        $this->helperForm->layout = ActiveForm::LAYOUT_INLINE;
+        $field = $this->helperForm->field($this->helperModel, $this->attributeName);
+        $html = $field->dropDownList(['a' => 'Alpha'])->render();
+        self::assertStringContainsString('<option value="a">Alpha</option>', $html);
+        self::assertStringContainsString('<label', $html);
+        self::assertStringNotContainsString('sr-only', $html);
+    }
+
+    public function testStaticControlInsideInputTemplate(): void
+    {
+        $this->helperModel[$this->attributeName] = 'Original';
+        $this->activeField->inputTemplate = '<section>{input}</section>';
+        $html = $this->activeField->staticControl()->render();
+        self::assertStringContainsString('<section><input', $html);
+        self::assertStringContainsString('value="Original"', $html);
+        self::assertStringContainsString('readonly></section>', $html);
+    }
+
+    public function testInlineListAndLabelOptions(): void
+    {
+        $field = $this->activeField->inline()->label(null, ['label' => 'Choices']);
+        self::assertSame('Choices', $field->parts['{labelTitle}']);
+        self::assertStringContainsString('custom-control-inline', $field->radioList(['One'])->render());
     }
 }

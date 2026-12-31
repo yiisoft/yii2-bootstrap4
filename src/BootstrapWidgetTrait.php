@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use yii\helpers\Json;
@@ -33,14 +35,14 @@ use yii\helpers\Json;
 trait BootstrapWidgetTrait
 {
     /**
-     * @var array the options for the underlying Bootstrap JS plugin.
+     * @var array<mixed>|false the options for the underlying Bootstrap JS plugin.
      * Please refer to the corresponding Bootstrap plugin Web page for possible options.
      * For example, [this page](https://getbootstrap.com/javascript/#modals) shows
      * how to use the "Modal" plugin and the supported options (e.g. "remote").
      */
     public $clientOptions = [];
     /**
-     * @var array the event handlers for the underlying Bootstrap JS plugin.
+     * @var array<mixed> the event handlers for the underlying Bootstrap JS plugin.
      * Please refer to the corresponding Bootstrap plugin Web page for possible events.
      * For example, [this page](https://getbootstrap.com/javascript/#modals) shows
      * how to use the "Modal" plugin and the supported events (e.g. "shown").
@@ -52,6 +54,7 @@ trait BootstrapWidgetTrait
      * Initializes the widget.
      * This method will register the bootstrap asset bundle. If you override this method,
      * make sure you call the parent implementation first.
+     * @return void
      */
     public function init()
     {
@@ -64,6 +67,7 @@ trait BootstrapWidgetTrait
     /**
      * Registers a specific Bootstrap plugin and the related events
      * @param string $name the name of the Bootstrap plugin
+     * @return void
      */
     protected function registerPlugin($name)
     {
@@ -84,6 +88,7 @@ trait BootstrapWidgetTrait
 
     /**
      * Registers JS event handlers that are listed in [[clientEvents]].
+     * @return void
      */
     protected function registerClientEvents()
     {
