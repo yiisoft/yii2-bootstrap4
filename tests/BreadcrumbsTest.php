@@ -13,11 +13,10 @@
 
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\Group;
 use yii\bootstrap4\Breadcrumbs;
 
-/**
- * @group bootstrap4
- */
+#[Group('bootstrap4')]
 class BreadcrumbsTest extends TestCase
 {
     public function testRender(): void
@@ -40,5 +39,21 @@ HTML;
 
 
         $this->assertEqualsWithoutLE($expected, $out);
+    }
+
+    public function testEmptyLinks(): void
+    {
+        self::assertSame('', Breadcrumbs::widget());
+    }
+
+    public function testDefaultHomeLinkAndCustomTemplate(): void
+    {
+        $html = Breadcrumbs::widget(['links' => [
+            ['label' => 'Catalog', 'template' => '<strong>{link}</strong>'],
+            'A & B',
+        ]]);
+        self::assertStringContainsString('>Home</a>', $html);
+        self::assertStringContainsString('<strong>Catalog</strong>', $html);
+        self::assertStringContainsString('A &amp; B', $html);
     }
 }

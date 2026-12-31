@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use Yii;
@@ -84,7 +86,7 @@ class ActiveForm extends \yii\widgets\ActiveForm
      */
     public $fieldClass = 'yii\bootstrap4\ActiveField';
     /**
-     * @var array HTML attributes for the form tag. Default is `[]`.
+     * @var array<string, mixed> HTML attributes for the form tag. Default is `[]`.
      */
     public $options = [];
     /**
@@ -116,6 +118,7 @@ class ActiveForm extends \yii\widgets\ActiveForm
     /**
      * {@inheritdoc}
      * @throws InvalidConfigException
+     * @return void
      */
     public function init()
     {
@@ -132,9 +135,12 @@ class ActiveForm extends \yii\widgets\ActiveForm
     /**
      * {@inheritdoc}
      * @return \yii\bootstrap4\ActiveField
+     * @param array<string, mixed> $options
      */
     public function field($model, $attribute, $options = [])
     {
-        return parent::field($model, $attribute, $options);
+        /** @var ActiveField $field */
+        $field = parent::field($model, $attribute, $options);
+        return $field;
     }
 }

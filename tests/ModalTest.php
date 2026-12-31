@@ -6,14 +6,16 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Group;
 use yii\bootstrap4\Html;
 use yii\bootstrap4\Modal;
 
-/**
- * @group bootstrap4
- */
+#[Group('bootstrap4')]
 class ModalTest extends TestCase
 {
     public function testBodyOptions(): void
@@ -42,9 +44,7 @@ HTML;
         $this->assertEqualsWithoutLE($expected, $out);
     }
 
-    /**
-     * @depends testBodyOptions
-     */
+    #[Depends('testBodyOptions')]
     public function testTitleOptions(): void
     {
         Modal::$counter = 0;
@@ -61,6 +61,7 @@ HTML;
         echo '<p>Woohoo, you\'re reading this text in a modal!</p>';
         Modal::end();
         $out = ob_get_clean();
+        self::assertIsString($out);
 
         $expected = <<<HTML
 
@@ -83,9 +84,7 @@ HTML;
         $this->assertEqualsWithoutLE($expected, $out);
     }
 
-    /**
-     * @depends testBodyOptions
-     */
+    #[Depends('testBodyOptions')]
     public function testContainerOptions(): void
     {
         Modal::$counter = 0;
@@ -107,6 +106,7 @@ HTML;
         echo '<p>Woohoo, you\'re reading this text in a modal!</p>';
         Modal::end();
         $out = ob_get_clean();
+        self::assertIsString($out);
 
         $expected = <<<HTML
 
@@ -154,6 +154,7 @@ HTML;
         echo '<p>Woohoo, you\'re reading this text in a modal!</p>';
         Modal::end();
         $out = ob_get_clean();
+        self::assertIsString($out);
 
         $this->assertStringContainsString('<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#w0">Launch demo modal</button>', $out);
     }
@@ -236,5 +237,10 @@ HTML;
 HTML;
 
         $this->assertEqualsWithoutLE($expected, $out);
+    }
+
+    public function testLargeDialog(): void
+    {
+        self::assertStringContainsString('modal-lg', Modal::widget(['size' => Modal::SIZE_LARGE]));
     }
 }

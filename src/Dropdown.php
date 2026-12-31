@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use yii\base\InvalidConfigException;
@@ -36,7 +38,7 @@ use yii\helpers\ArrayHelper;
 class Dropdown extends Widget
 {
     /**
-     * @var array list of menu items in the dropdown. Each array element can be either an HTML string,
+     * @var array<mixed> list of menu items in the dropdown. Each array element can be either an HTML string,
      * or an array representing a single menu with the following structure:
      *
      * - label: string, required, the label of the item link.
@@ -61,13 +63,14 @@ class Dropdown extends Widget
      */
     public $encodeLabels = true;
     /**
-     * @var array|null the HTML attributes for sub-menu container tags.
+     * @var array<mixed>|null the HTML attributes for sub-menu container tags.
      */
     public $submenuOptions = [];
 
 
     /**
      * {@inheritdoc}
+     * @return void
      */
     public function init()
     {
@@ -88,8 +91,8 @@ class Dropdown extends Widget
 
     /**
      * Renders menu items.
-     * @param array $items the menu items to be rendered
-     * @param array $options the container HTML attributes
+     * @param array<mixed> $items the menu items to be rendered
+     * @param array<string, mixed> $options the container HTML attributes
      * @return string the rendering result.
      * @throws InvalidConfigException if the label option is not specified in one of the items.
      * @throws \Exception
@@ -135,7 +138,7 @@ class Dropdown extends Widget
                 }
                 $lines[] = $content;
             } else {
-                $submenuOptions = $this->submenuOptions;
+                $submenuOptions = $this->submenuOptions ?? [];
                 if (isset($item['submenuOptions'])) {
                     $submenuOptions = array_merge($submenuOptions, $item['submenuOptions']);
                 }

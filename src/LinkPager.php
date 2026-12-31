@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use yii\base\InvalidConfigException;
@@ -41,21 +43,21 @@ class LinkPager extends Widget
      */
     public $pagination;
     /**
-     * @var array HTML attributes for the pager container tag.
+     * @var array<string, mixed> HTML attributes for the pager container tag.
      * @see \yii\helpers\Html::renderTagAttributes() for details on how attributes are being rendered.
      */
     public $options = [];
     /**
-     * @var array HTML attributes for the pager list tag.
+     * @var array<string, mixed> HTML attributes for the pager list tag.
      * @see \yii\helpers\Html::renderTagAttributes() for details on how attributes are being rendered.
      */
     public $listOptions = ['class' => ['pagination']];
     /**
-     * @var array HTML attributes which will be applied to all link containers
+     * @var array<string, mixed> HTML attributes which will be applied to all link containers
      */
     public $linkContainerOptions = ['class' => ['page-item']];
     /**
-     * @var array HTML attributes for the link in a pager container tag.
+     * @var array<string, mixed> HTML attributes for the link in a pager container tag.
      * @see \yii\helpers\Html::renderTagAttributes() for details on how attributes are being rendered.
      */
     public $linkOptions = ['class' => ['page-link']];
@@ -88,7 +90,7 @@ class LinkPager extends Widget
      */
     public $disabledPageCssClass = 'disabled';
     /**
-     * @var array the options for the disabled tag to be generated inside the disabled list element.
+     * @var array<mixed> the options for the disabled tag to be generated inside the disabled list element.
      * In order to customize the html tag, please use the tag key.
      *
      * ```php
@@ -142,6 +144,7 @@ class LinkPager extends Widget
     /**
      * Initializes the pager.
      * @throws InvalidConfigException
+     * @return void
      */
     public function init()
     {
@@ -174,6 +177,7 @@ class LinkPager extends Widget
      * Registers relational link tags in the html header for prev, next, first and last page.
      * These links are generated using [[\yii\data\Pagination::getLinks()]].
      * @see http://www.w3.org/TR/html401/struct/links.html#h-12.1.2
+     * @return void
      */
     protected function registerLinkTags()
     {
@@ -215,7 +219,7 @@ class LinkPager extends Widget
                 $page = 0;
             }
             $buttons[] = $this->renderPageButton(
-                $this->prevPageLabel,
+                (string) $this->prevPageLabel,
                 $page,
                 $this->prevPageCssClass,
                 $currentPage <= 0,
@@ -227,7 +231,7 @@ class LinkPager extends Widget
         list($beginPage, $endPage) = $this->getPageRange();
         for ($i = $beginPage; $i <= $endPage; ++$i) {
             $buttons[] = $this->renderPageButton(
-                $i + 1,
+                (string) ($i + 1),
                 $i,
                 null,
                 $this->disableCurrentPageButton && $i == $currentPage,
@@ -241,7 +245,7 @@ class LinkPager extends Widget
                 $page = $pageCount - 1;
             }
             $buttons[] = $this->renderPageButton(
-                $this->nextPageLabel,
+                (string) $this->nextPageLabel,
                 $page,
                 $this->nextPageCssClass,
                 $currentPage >= $pageCount - 1,
@@ -250,7 +254,7 @@ class LinkPager extends Widget
         }
 
         // last page
-        $lastPageLabel = $this->lastPageLabel === true ? $pageCount : $this->lastPageLabel;
+        $lastPageLabel = $this->lastPageLabel === true ? (string) $pageCount : $this->lastPageLabel;
         if ($lastPageLabel !== false) {
             $buttons[] = $this->renderPageButton(
                 $lastPageLabel,
@@ -271,7 +275,7 @@ class LinkPager extends Widget
      * You may override this method to customize the generation of page buttons.
      * @param string $label the text label for the button
      * @param int $page the page number
-     * @param string $class the CSS class for the page button.
+     * @param string|null $class the CSS class for the page button.
      * @param bool $disabled whether this page button is disabled
      * @param bool $active whether this page button is active
      * @return string the rendering result
@@ -299,7 +303,7 @@ class LinkPager extends Widget
     }
 
     /**
-     * @return array the begin and end pages that need to be displayed.
+     * @return array{int, int} the begin and end pages that need to be displayed.
      */
     protected function getPageRange()
     {

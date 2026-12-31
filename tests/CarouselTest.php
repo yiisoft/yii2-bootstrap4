@@ -8,11 +8,11 @@
 
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Group;
 use yii\bootstrap4\Carousel;
 
-/**
- * @group bootstrap4
- */
+#[Group('bootstrap4')]
 class CarouselTest extends TestCase
 {
     public function testContainerOptions(): void
@@ -63,9 +63,7 @@ HTML;
         $this->assertEqualsWithoutLE($expected, $out);
     }
 
-    /**
-     * @depends testContainerOptions
-     */
+    #[Depends('testContainerOptions')]
     public function testCrossfade(): void
     {
         Carousel::$counter = 0;
@@ -97,5 +95,13 @@ HTML;
         ]);
 
         $this->assertStringContainsString('class="carousel slide carousel-fade"', $out);
+    }
+
+    public function testStringSlideWithoutNavigation(): void
+    {
+        $html = Carousel::widget(['items' => ['<b>Slide</b>'], 'showIndicators' => false, 'controls' => false]);
+        self::assertStringContainsString('<b>Slide</b>', $html);
+        self::assertStringNotContainsString('carousel-indicators', $html);
+        self::assertStringNotContainsString('carousel-control-', $html);
     }
 }

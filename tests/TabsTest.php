@@ -6,16 +6,19 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\Group;
 use yii\bootstrap4\Tabs;
 use yii\helpers\Html;
 
 /**
  * Tests for Tabs widget
  *
- * @group bootstrap4
  */
+#[Group('bootstrap4')]
 class TabsTest extends TestCase
 {
     public function testRoleTablist(): void

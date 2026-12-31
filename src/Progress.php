@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use yii\base\InvalidConfigException;
@@ -90,13 +92,13 @@ class Progress extends Widget
      */
     public $percent = 0;
     /**
-     * @var array the HTML attributes of the bar. This property will only be considered if [[bars]] is empty
+     * @var array<string, mixed> the HTML attributes of the bar. This property will only be considered if [[bars]] is empty
      * @see \yii\helpers\Html::renderTagAttributes() for details on how attributes are being rendered.
      * @since 2.0.6
      */
     public $barOptions = [];
     /**
-     * @var array a set of bars that are stacked together to form a single progress bar.
+     * @var array<mixed> a set of bars that are stacked together to form a single progress bar.
      * Each bar is an array of the following structure:
      *
      * ```php
@@ -115,6 +117,7 @@ class Progress extends Widget
 
     /**
      * {@inheritdoc}
+     * @return void
      */
     public function init()
     {
@@ -165,12 +168,12 @@ class Progress extends Widget
      * Generates a bar
      * @param int $percent the percentage of the bar
      * @param string $label , optional, the label to display at the bar
-     * @param array $options the HTML attributes of the bar
+     * @param array<string, mixed> $options the HTML attributes of the bar
      * @return string the rendering result.
      */
     protected function renderBar($percent, $label = '', $options = [])
     {
-        $percent = (float)trim(rtrim($percent, '%'));
+        $percent = (float)trim(rtrim((string) $percent, '%'));
         $options = array_merge($options, [
             'role' => 'progressbar',
             'aria-valuenow' => $percent,

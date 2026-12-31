@@ -6,20 +6,22 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use yii\base\DynamicModel;
 use yii\bootstrap4\Html;
 
-/**
- * @group bootstrap4
- */
+#[Group('bootstrap4')]
 class HtmlTest extends TestCase
 {
     /**
-     * @return array
+     * @return list<array{string, array<string, mixed>, string}>
      */
-    public function dataProviderStaticControl(): array
+    public static function dataProviderStaticControl(): array
     {
         return [
             [
@@ -35,14 +37,9 @@ class HtmlTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider dataProviderStaticControl
-     *
-     * @param string $value
-     * @param array $options
-     * @param string $expectedHtml
-     */
-    public function testStaticControl($value, array $options, $expectedHtml): void
+    /** @param array<string, mixed> $options */
+    #[DataProvider('dataProviderStaticControl')]
+    public function testStaticControl(string $value, array $options, string $expectedHtml): void
     {
         $this->assertEquals($expectedHtml, Html::staticControl($value, $options));
     }
@@ -147,5 +144,18 @@ EOD;
         $this->assertEquals('<div class="custom-class">Some error message.</div>', Html::error($model, 'foo', ['class' => 'custom-class']));
         $this->assertEquals('<div>Some error message.</div>', Html::error($model, 'foo', ['class' => null]));
         $this->assertEquals('<p class="invalid-feedback">Some error message.</p>', Html::error($model, 'foo', ['tag' => 'p']));
+    }
+
+    public function testStaticControlValueOverride(): void
+    {
+        $model = new DynamicModel(['name' => 'Original']);
+        self::assertSame(Html::staticControl('Override'), Html::activeStaticControl($model, 'name', ['value' => 'Override']));
+    }
+
+    public function testUncheckedValueBelongsToSameForm(): void
+    {
+        $html = Html::checkbox('enabled', false, ['uncheck' => '0', 'form' => 'settings']);
+        self::assertStringContainsString('<input type="hidden" name="enabled" value="0" form="settings">', $html);
+        self::assertSame(2, substr_count($html, 'form="settings"'));
     }
 }

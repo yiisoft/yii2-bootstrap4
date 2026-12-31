@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use yii\helpers\ArrayHelper;
@@ -30,7 +32,7 @@ class BaseHtml extends \yii\helpers\Html
      */
     public static $autoIdPrefix = 'i';
     /**
-     * @var array list of tag attributes that should be specially handled when their values are of array type.
+     * @var array<mixed> list of tag attributes that should be specially handled when their values are of array type.
      * In particular, if the value of the `data` attribute is `['name' => 'xyz', 'age' => 13]`, two attributes
      * will be generated instead of one: `data-name="xyz" data-age="13"`.
      * @since 2.0.3
@@ -49,7 +51,7 @@ class BaseHtml extends \yii\helpers\Html
      * Renders Bootstrap static form control.
      *
      * @param string $value static control value.
-     * @param array $options the tag options in terms of name-value pairs. These will be rendered as
+     * @param array<string, mixed> $options the tag options in terms of name-value pairs. These will be rendered as
      * the attributes of the resulting tag. There are also a special options:
      *
      * @return string generated HTML
@@ -68,7 +70,7 @@ class BaseHtml extends \yii\helpers\Html
      * @param \yii\base\Model $model the model object.
      * @param string $attribute the attribute name or expression. See [[getAttributeName()]] for the format
      * about attribute expression.
-     * @param array $options the tag options in terms of name-value pairs. See [[staticControl()]] for details.
+     * @param array<string, mixed> $options the tag options in terms of name-value pairs. See [[staticControl()]] for details.
      * @return string generated HTML
      * @see staticControl()
      */
@@ -85,6 +87,9 @@ class BaseHtml extends \yii\helpers\Html
 
     /**
      * {@inheritdoc}
+     * @param string|iterable<mixed>|null $selection
+     * @param array<mixed> $items
+     * @param array<string, mixed> $options
      */
     public static function radioList($name, $selection = null, $items = [], $options = [])
     {
@@ -107,6 +112,9 @@ class BaseHtml extends \yii\helpers\Html
 
     /**
      * {@inheritdoc}
+     * @param string|iterable<mixed>|null $selection
+     * @param array<mixed> $items
+     * @param array<string, mixed> $options
      */
     public static function checkboxList($name, $selection = null, $items = [], $options = [])
     {
@@ -129,6 +137,7 @@ class BaseHtml extends \yii\helpers\Html
 
     /**
      * @inheritdoc
+     * @param array<string, mixed> $options
      */
     protected static function booleanInput($type, $name, $checked = false, $options = [])
     {
@@ -170,6 +179,7 @@ class BaseHtml extends \yii\helpers\Html
 
     /**
      * {@inheritdoc}
+     * @param array<string, mixed> $options
      */
     public static function error($model, $attribute, $options = [])
     {

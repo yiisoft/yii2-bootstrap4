@@ -6,17 +6,21 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\Group;
 use yii\bootstrap4\Nav;
 
 /**
  * Tests for Nav widget
  *
- * @group bootstrap4
  */
+#[Group('bootstrap4')]
 class NavTest extends TestCase
 {
+    #[\Override]
     protected function setUp(): void
     {
         $this->mockWebApplication([
@@ -371,5 +375,21 @@ EXPECTED;
 EXPECTED;
 
         $this->assertEqualsWithoutLE($expected, $out);
+    }
+
+    public function testActiveRouteRequiresMatchingParameters(): void
+    {
+        $html = Nav::widget([
+            'route' => 'post/view',
+            'params' => ['id' => 1],
+            'items' => [
+                '<li>Posts</li>',
+                ['label' => 'First', 'url' => ['/post/view', 'id' => 1]],
+                ['label' => 'Second', 'url' => ['/post/view', 'id' => 2]],
+            ],
+        ]);
+        self::assertStringContainsString('<li>Posts</li>', $html);
+        self::assertMatchesRegularExpression('/<a [^>]*active[^>]*>First<\/a>/', $html);
+        self::assertDoesNotMatchRegularExpression('/<a [^>]*active[^>]*>Second<\/a>/', $html);
     }
 }

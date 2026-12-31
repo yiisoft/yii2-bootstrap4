@@ -8,11 +8,10 @@
 
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\Group;
 use yii\bootstrap4\ButtonDropdown;
 
-/**
- * @group bootstrap4
- */
+#[Group('bootstrap4')]
 class ButtonDropdownTest extends TestCase
 {
     public function testContainerOptions(): void
@@ -84,5 +83,15 @@ EXPECTED;
 EXPECTED;
 
         $this->assertEqualsWithoutLE($expected, $out);
+    }
+
+    public function testAnchorTarget(): void
+    {
+        $html = ButtonDropdown::widget(['tagName' => 'a']);
+        self::assertStringContainsString('href="#"', $html);
+        self::assertStringContainsString('role="button"', $html);
+
+        $html = ButtonDropdown::widget(['tagName' => 'a', 'buttonOptions' => ['href' => ['/site/index']]]);
+        self::assertStringContainsString('href="' . \yii\helpers\Url::to(['/site/index']) . '"', $html);
     }
 }

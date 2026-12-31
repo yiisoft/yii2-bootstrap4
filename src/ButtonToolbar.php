@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 /**
@@ -54,7 +56,7 @@ namespace yii\bootstrap4;
 class ButtonToolbar extends Widget
 {
     /**
-     * @var array list of buttons groups. Each array element represents a single group
+     * @var array<mixed> list of buttons groups. Each array element represents a single group
      * which can be specified as a string or an array of the following structure:
      *
      * - buttons: array list of buttons. Either as array or string representation
@@ -66,6 +68,7 @@ class ButtonToolbar extends Widget
 
     /**
      * {@inheritdoc}
+     * @return void
      */
     public function init()
     {

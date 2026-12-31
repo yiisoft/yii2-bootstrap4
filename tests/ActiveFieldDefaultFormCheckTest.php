@@ -23,23 +23,12 @@ use yii\helpers\UnsetArrayValue;
 
 class ActiveFieldDefaultFormCheckTest extends TestCase
 {
-    /**
-     * @var ActiveField
-     */
-    private $_activeField;
-    /**
-     * @var DynamicModel
-     */
-    private $_helperModel;
-    /**
-     * @var ActiveForm
-     */
-    private $_helperForm;
-    /**
-     * @var string
-     */
-    private $_attributeName = 'attributeName';
+    private ActiveField $_activeField;
+    private DynamicModel $_helperModel;
+    private ActiveForm $_helperForm;
+    private string $_attributeName = 'attributeName';
 
+    #[\Override]
     protected function setUp(): void
     {
         // dirty way to have Request object not throwing exception when running testHomeLinkNull()
@@ -198,6 +187,7 @@ HTML;
         ]);
         ActiveForm::end();
         $out = ob_get_clean();
+        self::assertIsString($out);
 
         $expected = <<<HTML
 <div class="form-group row field-dynamicmodel-attributename">

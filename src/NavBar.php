@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use Yii;
@@ -35,7 +37,7 @@ use yii\helpers\ArrayHelper;
  *
  * @see https://getbootstrap.com/docs/4.5/components/navbar/
  *
- * @property-write array $containerOptions
+ * @property-write array<string, mixed> $containerOptions
  *
  * @author Antonio Ramirez <amigo.cobos@gmail.com>
  * @author Alexander Kochetov <creocoder@gmail.com>
@@ -43,7 +45,7 @@ use yii\helpers\ArrayHelper;
 class NavBar extends Widget
 {
     /**
-     * @var array the HTML attributes for the widget container tag. The following special options are recognized:
+     * @var array<string, mixed> the HTML attributes for the widget container tag. The following special options are recognized:
      *
      * - tag: string, defaults to "nav", the name of the container tag.
      *
@@ -51,7 +53,7 @@ class NavBar extends Widget
      */
     public $options = [];
     /**
-     * @var array the HTML attributes for the container tag. The following special options are recognized:
+     * @var array<string, mixed> the HTML attributes for the container tag. The following special options are recognized:
      *
      * - tag: string, defaults to "div", the name of the container tag.
      *
@@ -59,25 +61,25 @@ class NavBar extends Widget
      */
     public $collapseOptions = [];
     /**
-     * @var string|bool the text of the brand or false if it's not used. Note that this is not HTML-encoded.
+     * @var string|false the text of the brand or false if it's not used. Note that this is not HTML-encoded.
      * @see https://getbootstrap.com/docs/4.5/components/navbar/
      */
     public $brandLabel = false;
     /**
-     * @var string|bool src of the brand image or false if it's not used. Note that this param will override `$this->brandLabel` param.
+     * @var string|false src of the brand image or false if it's not used. Note that this param will override `$this->brandLabel` param.
      * @see https://getbootstrap.com/docs/4.5/components/navbar/
      * @since 2.0.8
      */
     public $brandImage = false;
     /**
-     * @var array|string|bool $url the URL for the brand's hyperlink tag. This parameter will be processed by [[\yii\helpers\Url::to()]]
+     * @var array<mixed>|string|false|null the URL for the brand's hyperlink tag. This parameter will be processed by [[\yii\helpers\Url::to()]]
      * and will be used for the "href" attribute of the brand link. Default value is false that means
      * [[\yii\web\Application::homeUrl]] will be used.
      * You may set it to `null` if you want to have no link at all.
      */
     public $brandUrl = false;
     /**
-     * @var array the HTML attributes of the brand link.
+     * @var array<string, mixed> the HTML attributes of the brand link.
      * @see \yii\helpers\Html::renderTagAttributes() for details on how attributes are being rendered.
      */
     public $brandOptions = [];
@@ -90,7 +92,7 @@ class NavBar extends Widget
      */
     public $togglerContent = '<span class="navbar-toggler-icon"></span>';
     /**
-     * @var array the HTML attributes of the navbar toggler button.
+     * @var array<string, mixed> the HTML attributes of the navbar toggler button.
      * @see \yii\helpers\Html::renderTagAttributes() for details on how attributes are being rendered.
      */
     public $togglerOptions = [];
@@ -100,7 +102,7 @@ class NavBar extends Widget
      */
     public $renderInnerContainer = true;
     /**
-     * @var array the HTML attributes of the inner container.
+     * @var array<string, mixed> the HTML attributes of the inner container.
      * @see \yii\helpers\Html::renderTagAttributes() for details on how attributes are being rendered.
      */
     public $innerContainerOptions = [];
@@ -112,6 +114,7 @@ class NavBar extends Widget
 
     /**
      * Initializes the widget.
+     * @return void
      */
     public function init()
     {
@@ -143,6 +146,7 @@ class NavBar extends Widget
             if ($this->brandUrl === null) {
                 $brand = Html::tag('span', $this->brandLabel, $this->brandOptions);
             } else {
+                assert(Yii::$app instanceof \yii\web\Application);
                 $brand = Html::a(
                     $this->brandLabel,
                     $this->brandUrl === false ? Yii::$app->homeUrl : $this->brandUrl,
@@ -203,8 +207,9 @@ class NavBar extends Widget
 
     /**
      * Container options setter for backwards compatibility
-     * @param array $collapseOptions
+     * @param array<string, mixed> $collapseOptions
      * @deprecated
+     * @return void
      */
     public function setContainerOptions($collapseOptions)
     {

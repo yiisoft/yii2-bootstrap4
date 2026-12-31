@@ -11,15 +11,16 @@ use yii\base\Model;
 
 class User extends Model
 {
-    public $firstName;
-    public $lastName;
-    public $username;
-    public $password;
+    public ?string $firstName = null;
+    public ?string $lastName = null;
+    public ?string $username = null;
+    public ?string $password = null;
 
     /**
      * {@inheritdoc}
      */
-    public function rules()
+    #[\Override]
+    public function rules(): array
     {
         return [
             ['username', 'string', 'min' => 4],
@@ -31,7 +32,8 @@ class User extends Model
     /**
      * {@inheritdoc}
      */
-    public function attributeHints()
+    #[\Override]
+    public function attributeHints(): array
     {
         return [
             'username' => 'Your username must be at least 4 characters long',

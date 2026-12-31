@@ -6,16 +6,20 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Group;
 use yii\bootstrap4\Nav;
 use yii\bootstrap4\NavBar;
 
 /**
  * Tests for NavBar widget
  *
- * @group bootstrap4
  */
+#[Group('bootstrap4')]
 class NavBarTest extends TestCase
 {
     public function testRender(): void
@@ -74,9 +78,7 @@ EXPECTED;
         $this->assertStringContainsString('<span class="navbar-brand">Yii Framework</span>', $out);
     }
 
-    /**
-     * @depends testRender
-     */
+    #[Depends('testRender')]
     public function testNavAndForm(): void
     {
         NavBar::$counter = 0;
@@ -111,6 +113,7 @@ EXPECTED;
 HTML;
         NavBar::end();
         $out = ob_get_clean();
+        self::assertIsString($out);
 
         $expected = <<<EXPECTED
 <nav id="w0" class="navbar navbar-expand-lg navbar-light bg-light">
@@ -132,5 +135,11 @@ HTML;
 EXPECTED;
 
         $this->assertEqualsWithoutLE($expected, $out);
+    }
+
+    public function testContainerOptionsConfigureCollapse(): void
+    {
+        $html = NavBar::widget(['containerOptions' => ['id' => 'menu-collapse']]);
+        self::assertStringContainsString('id="menu-collapse"', $html);
     }
 }

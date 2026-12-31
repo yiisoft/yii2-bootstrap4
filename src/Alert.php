@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 use yii\helpers\ArrayHelper;
@@ -52,7 +54,7 @@ class Alert extends Widget
      */
     public $body;
     /**
-     * @var array|false the options for rendering the close button tag.
+     * @var array<mixed>|false the options for rendering the close button tag.
      * The close button is displayed in the header of the modal window. Clicking
      * on the button will hide the modal window. If this is false, no close button will be rendered.
      *
@@ -70,6 +72,7 @@ class Alert extends Widget
 
     /**
      * {@inheritdoc}
+     * @return void
      */
     public function init()
     {
@@ -102,7 +105,7 @@ class Alert extends Widget
 
     /**
      * Renders the close button.
-     * @return string the rendering result
+     * @return string|null the rendering result
      */
     protected function renderCloseButton()
     {
@@ -124,6 +127,7 @@ class Alert extends Widget
     /**
      * Initializes the widget options.
      * This method sets the default values for various options.
+     * @return void
      */
     protected function initOptions()
     {

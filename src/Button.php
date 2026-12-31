@@ -6,6 +6,8 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yii\bootstrap4;
 
 /**
@@ -41,6 +43,7 @@ class Button extends Widget
     /**
      * Initializes the widget.
      * If you override this method, make sure you call the parent implementation first.
+     * @return void
      */
     public function init()
     {

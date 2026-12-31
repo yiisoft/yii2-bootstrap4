@@ -6,18 +6,22 @@
  * @license https://www.yiiframework.com/license/
  */
 
+declare(strict_types=1);
+
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Group;
 use yii\bootstrap4\LinkPager;
 use yii\data\Pagination;
 use yii\helpers\ReplaceArrayValue;
 use yii\helpers\StringHelper;
+use yii\web\View;
 
-/**
- * @group bootstrap4
- */
+#[Group('bootstrap4')]
 class LinkPagerTest extends TestCase
 {
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -79,9 +83,7 @@ class LinkPagerTest extends TestCase
         $this->assertStringContainsString('<li class="page-item prev disabled"><a class="page-link foo-bar"', $output);
     }
 
-    /**
-     * @depends testDisabledPageElementOptions
-     */
+    #[Depends('testDisabledPageElementOptions')]
     public function testOverrideDisabledPageElementOptions(): void
     {
         $output = LinkPager::widget([
@@ -250,5 +252,23 @@ HTML;
             }
         ]);
         $this->assertTrue($initTriggered);
+    }
+
+    public function testLastPageRegistersLinksAndLimitsButtons(): void
+    {
+        $pagination = $this->getPagination(24);
+        $view = new View();
+        $html = LinkPager::widget(['pagination' => $pagination, 'registerLinkTags' => true, 'view' => $view]);
+        self::assertArrayHasKey('prev', $view->linkTags);
+        self::assertArrayNotHasKey('next', $view->linkTags);
+        self::assertStringContainsString('>25</', $html);
+        self::assertStringNotContainsString('>26</', $html);
+    }
+
+    public function testSinglePageHidesButtons(): void
+    {
+        $pagination = $this->getPagination(0);
+        $pagination->totalCount = 1;
+        self::assertStringNotContainsString('<ul', LinkPager::widget(['pagination' => $pagination]));
     }
 }

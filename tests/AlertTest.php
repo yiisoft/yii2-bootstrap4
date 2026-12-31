@@ -8,13 +8,15 @@
 
 namespace yiiunit\extensions\bootstrap4;
 
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Group;
 use yii\bootstrap4\Alert;
 
 /**
  * Tests for Alert widget
  *
- * @group bootstrap4
  */
+#[Group('bootstrap4')]
 class AlertTest extends TestCase
 {
     public function testNormalAlert(): void
@@ -39,9 +41,7 @@ HTML;
         $this->assertEqualsWithoutLE($expectedHtml, $html);
     }
 
-    /**
-     * @depends testNormalAlert
-     */
+    #[Depends('testNormalAlert')]
     public function testDismissibleAlert(): void
     {
         Alert::$counter = 0;
@@ -58,5 +58,18 @@ Message1
 </div>
 HTML;
         $this->assertEqualsWithoutLE($expectedHtml, $html);
+    }
+
+    public function testClientEventsWithoutCloseButton(): void
+    {
+        $view = new \yii\web\View();
+        $html = Alert::widget([
+            'id' => 'notice',
+            'view' => $view,
+            'closeButton' => false,
+            'clientEvents' => ['closed.bs.alert' => 'onClose'],
+        ]);
+        self::assertStringNotContainsString('<button', $html);
+        self::assertContains("jQuery('#notice').on('closed.bs.alert', onClose);", $view->js[$view::POS_READY]);
     }
 }
